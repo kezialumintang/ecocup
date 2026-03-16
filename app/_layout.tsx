@@ -1,34 +1,16 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
 import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
 import { ConvexProvider, ConvexReactClient } from 'convex/react';
-import 'react-native-reanimated';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-// Pastikan CONVEX_URL sudah terkonfigurasi di env dan convex.json
-const convexClient = new ConvexReactClient(
-  process.env.CONVEX_URL || 'https://your-convex-app.convex.cloud'
-);
-
+// Inisialisasi koneksi Convex menggunakan URL dari file .env
+const convex = new ConvexReactClient(process.env.EXPO_PUBLIC_CONVEX_URL!);
 
 export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
   return (
-    <ConvexProvider client={convexClient}>
-      <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-        <Stack>
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-          <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-        </Stack>
-        <StatusBar style="auto" />
-      </ThemeProvider>
+    <ConvexProvider client={convex}>
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="scanner" options={{ title: 'Kamera AI', presentation: 'modal' }} />
+      </Stack>
     </ConvexProvider>
   );
 }
-
